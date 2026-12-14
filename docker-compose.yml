@@ -1,0 +1,13 @@
+services:
+  apartment-booking:
+    build: .
+    container_name: apartment-booking-api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/apartments.db
+    volumes:
+      - apartment_data:/data
+
+volumes:
+  apartment_data:
